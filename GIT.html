@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide GitHub — AFRO INVESTING</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --surface-2: #1e2230;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8eaf0;
+    --text-muted: #7c8499;
+    --text-faint: #4a5068;
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.10);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.10);
+    --blue: #60a5fa;
+    --blue-dim: rgba(96,165,250,0.10);
+    --red-dim: rgba(239,68,68,0.10);
+    --red: #f87171;
+    --code-bg: #0a0c10;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 2rem 1rem 5rem;
+  }
+  .page { max-width: 700px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 2.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 16px;
+    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+  .logo svg { color: var(--text); }
+  h1 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 0.6rem; }
+  .sub { color: var(--text-muted); font-size: 14px; }
+
+  /* Section */
+  .section { margin-bottom: 2rem; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-faint);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* Step card */
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .step-header {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 1.1rem 1.25rem;
+  }
+  .step-num {
+    flex-shrink: 0; width: 28px; height: 28px;
+    border-radius: 7px; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .step-title { font-size: 15px; font-weight: 700; margin-bottom: 0.25rem; }
+  .step-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+  .step-desc strong { color: var(--text); font-weight: 600; }
+  .step-desc code { background: rgba(255,255,255,0.07); border-radius: 4px; padding: 1px 5px; font-family: monospace; font-size: 12px; color: var(--blue); }
+
+  /* Code block */
+  .code-wrap { border-top: 1px solid var(--border); }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 14px; background: var(--code-bg);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .code-bar span { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3d4459; }
+  .copy-btn {
+    font-size: 11px; font-weight: 600; color: #5a6278;
+    background: none; border: none; cursor: pointer; padding: 2px 8px;
+    border-radius: 4px; font-family: inherit; transition: all 0.15s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.07); color: #c9d1e0; }
+  .copy-btn.copied { color: var(--green); }
+  pre {
+    background: var(--code-bg); padding: 0.9rem 1.1rem 1rem;
+    overflow-x: auto; font-family: "SF Mono","Fira Code",Consolas,monospace;
+    font-size: 13px; line-height: 1.75; color: #c9d1e0;
+  }
+  .p { color: #3d4459; user-select: none; }
+  .c { color: #c9d1e0; }
+  .a { color: #93c5fd; }
+  .h { color: var(--green); }
+  .cm { color: #3d4459; font-style: italic; }
+
+  /* Note */
+  .note {
+    display: flex; gap: 9px; padding: 10px 14px;
+    border-radius: 8px; font-size: 13px; line-height: 1.5;
+    margin: 0 1.25rem 1rem;
+  }
+  .note.warn { background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.18); color: var(--amber); }
+  .note.info { background: var(--blue-dim); border: 1px solid rgba(96,165,250,0.18); color: var(--blue); }
+  .note.ok   { background: var(--green-dim); border: 1px solid rgba(34,197,94,0.18); color: var(--green); }
+  .note.stop { background: var(--red-dim); border: 1px solid rgba(239,68,68,0.18); color: var(--red); }
+  .ni { flex-shrink: 0; margin-top: 1px; }
+
+  /* File list */
+  .file-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .file-item {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 12.5px;
+  }
+  .file-item.ok  { border-color: rgba(34,197,94,0.2); }
+  .file-item.bad { border-color: rgba(239,68,68,0.15); opacity: 0.55; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .file-name { font-family: monospace; color: var(--text-muted); }
+  .file-note { font-size: 11px; color: var(--text-faint); margin-top: 1px; }
+
+  @media(max-width:500px){ .file-grid{ grid-template-columns:1fr; } }
+
+  .footer { text-align: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo">
+      <svg width="16" height="16" viewBox="0 0 98 96" fill="currentColor"><path d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/></svg>
+      GitHub — Guide débutant
+    </div>
+    <h1>Mettre AFRO INVESTING sur GitHub</h1>
+    <p class="sub">Suivi pas à pas. Aucune expérience requise.</p>
+  </div>
+
+  <!-- SECTION 1: INSTALL GIT -->
+  <div class="section">
+    <div class="section-label">Étape 1 — Installer Git sur ton Mac</div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Installe les outils de développement Apple (contient Git)</div>
+          <div class="step-desc">
+            Ouvre le <strong>Terminal</strong> (⌘ + Espace → "Terminal" → Entrée), colle cette commande et appuie sur <strong>Entrée</strong>.
+          </div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal</span><button class="copy-btn" onclick="copy(this,'c1')">Copier</button></div>
+        <pre id="c1"><span class="p">$ </span><span class="c">xcode-select --install</span></pre>
+      </div>
+      <div class="note warn" style="margin-top:0.75rem;">
+        <svg class="ni" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Une fenêtre popup va s'ouvrir → clique <strong>"Installer"</strong> → attends 5 à 10 minutes que ça se termine.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Vérifie que Git est bien installé</div>
+          <div class="step-desc">Colle cette commande. Si tu vois un numéro de version comme <code>git version 2.x.x</code>, c'est bon.</div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal</span><button class="copy-btn" onclick="copy(this,'c2')">Copier</button></div>
+        <pre id="c2"><span class="p">$ </span><span class="c">git --version</span>
+<span class="h">git version 2.39.5</span>  <span class="cm">&lt;-- tu dois voir quelque chose comme ça</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: GITHUB ACCOUNT -->
+  <div class="section">
+    <div class="section-label">Étape 2 — Créer un compte GitHub</div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Crée ton compte gratuit sur GitHub.com</div>
+          <div class="step-desc">
+            Va sur <strong>github.com</strong> dans ton navigateur → clique <strong>"Sign up"</strong> → entre ton email, un mot de passe, un nom d'utilisateur → vérifie ton email.<br><br>
+            C'est gratuit. Ton nom d'utilisateur sera visible dans l'URL de tes projets (ex. <code>github.com/ton-nom/afro-investing</code>).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Crée un nouveau dépôt (repository) sur GitHub</div>
+          <div class="step-desc">
+            Une fois connecté sur github.com :<br><br>
+            → Clique sur le <strong>"+"</strong> en haut à droite → <strong>"New repository"</strong><br>
+            → Nom du dépôt : <strong>afro-investing</strong><br>
+            → Sélectionne <strong>Private</strong> (privé) ou <strong>Public</strong> (visible par tous)<br>
+            → <strong>NE PAS</strong> cocher "Add a README file"<br>
+            → Clique <strong>"Create repository"</strong>
+          </div>
+        </div>
+      </div>
+      <div class="note info" style="margin-top:0;">
+        <svg class="ni" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        GitHub t'affichera une page avec des commandes. Garde cette page ouverte — tu en auras besoin à l'étape suivante.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CONFIGURE GIT -->
+  <div class="section">
+    <div class="section-label">Étape 3 — Configurer Git avec ton identité</div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Dis à Git qui tu es (à faire une seule fois)</div>
+          <div class="step-desc">Remplace l'email et le nom par ceux de ton compte GitHub.</div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal</span><button class="copy-btn" onclick="copy(this,'c5')">Copier</button></div>
+        <pre id="c5"><span class="p">$ </span><span class="c">git config --global user.email</span> <span class="a">"ton-email@example.com"</span>
+<span class="p">$ </span><span class="c">git config --global user.name</span> <span class="a">"Ton Nom"</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: PUSH PROJECT -->
+  <div class="section">
+    <div class="section-label">Étape 4 — Téléverser le projet sur GitHub</div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">Va dans le dossier de ton projet</div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal</span><button class="copy-btn" onclick="copy(this,'c6')">Copier</button></div>
+        <pre id="c6"><span class="p">$ </span><span class="c">cd</span> <span class="a">"/Users/lourgoraoul/Desktop/afro investing/afro-investing"</span></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">7</div>
+        <div>
+          <div class="step-title">Initialise Git dans le projet</div>
+          <div class="step-desc">Ces commandes préparent le projet pour GitHub. Colle-les <strong>une par une</strong> dans le Terminal.</div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal — commande par commande</span><button class="copy-btn" onclick="copy(this,'c7')">Copier tout</button></div>
+        <pre id="c7"><span class="p">$ </span><span class="c">git init</span>                         <span class="cm"># initialise Git dans le dossier</span>
+<span class="p">$ </span><span class="c">git add .</span>                        <span class="cm"># sélectionne tous les fichiers à envoyer</span>
+<span class="p">$ </span><span class="c">git commit -m</span> <span class="a">"Premier commit — AFRO INVESTING"</span>  <span class="cm"># crée un point de sauvegarde</span></pre>
+      </div>
+      <div class="note ok" style="margin-top:0.5rem;">
+        <svg class="ni" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Si tu vois des lignes avec des noms de fichiers après <code>git add .</code> → c'est normal et c'est bon signe.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">8</div>
+        <div>
+          <div class="step-title">Connecte ton projet à GitHub et envoie les fichiers</div>
+          <div class="step-desc">
+            Remplace <strong>TON-NOM-UTILISATEUR</strong> par ton nom d'utilisateur GitHub (celui que tu as choisi à l'étape 3).
+          </div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal — commande par commande</span><button class="copy-btn" onclick="copy(this,'c8')">Copier tout</button></div>
+        <pre id="c8"><span class="p">$ </span><span class="c">git branch -M main</span>
+<span class="p">$ </span><span class="c">git remote add origin</span> <span class="a">https://github.com/TON-NOM-UTILISATEUR/afro-investing.git</span>
+<span class="p">$ </span><span class="c">git push -u origin main</span></pre>
+      </div>
+      <div class="note warn" style="margin-top:0.5rem;">
+        <svg class="ni" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        GitHub peut te demander ton <strong>nom d'utilisateur</strong> et un <strong>mot de passe</strong>. Pour le mot de passe, utilise un <strong>Personal Access Token</strong> (voir ci-dessous) et non ton vrai mot de passe.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">9</div>
+        <div>
+          <div class="step-title">Créer un Personal Access Token (mot de passe spécial GitHub)</div>
+          <div class="step-desc">
+            GitHub n'accepte plus les mots de passe normaux en ligne de commande. Il faut créer un token :<br><br>
+            → Va sur <strong>github.com → ton avatar (en haut à droite) → Settings</strong><br>
+            → Tout en bas à gauche : <strong>"Developer settings"</strong><br>
+            → <strong>"Personal access tokens" → "Tokens (classic)"</strong><br>
+            → Clique <strong>"Generate new token (classic)"</strong><br>
+            → Note : <code>afro-investing deploy</code><br>
+            → Coche <strong>"repo"</strong> (toute la case)<br>
+            → Clique <strong>"Generate token"</strong><br>
+            → <strong>Copie immédiatement le token</strong> — il ne s'affichera plus après.
+          </div>
+        </div>
+      </div>
+      <div class="note stop" style="margin-top:0.25rem;">
+        <svg class="ni" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Garde ce token dans un endroit sûr (Notes sur ton Mac). Si tu le perds, tu devras en créer un nouveau.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: WHAT'S INCLUDED -->
+  <div class="section">
+    <div class="section-label">Fichiers envoyés sur GitHub</div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num" style="font-size:16px;">📁</div>
+        <div>
+          <div class="step-title">Ce qui sera téléversé / Ce qui ne le sera pas</div>
+          <div class="step-desc">Le fichier <code>.gitignore</code> exclut automatiquement les dossiers inutiles et les informations sensibles.</div>
+        </div>
+      </div>
+      <div class="file-grid">
+        <div class="file-item ok">
+          <div class="dot g"></div>
+          <div><div class="file-name">src/</div><div class="file-note">Tout le code source</div></div>
+        </div>
+        <div class="file-item ok">
+          <div class="dot g"></div>
+          <div><div class="file-name">public/</div><div class="file-note">Images, icônes</div></div>
+        </div>
+        <div class="file-item ok">
+          <div class="dot g"></div>
+          <div><div class="file-name">package.json</div><div class="file-note">Liste des dépendances</div></div>
+        </div>
+        <div class="file-item ok">
+          <div class="dot g"></div>
+          <div><div class="file-name">tsconfig.json</div><div class="file-note">Config TypeScript</div></div>
+        </div>
+        <div class="file-item ok">
+          <div class="dot g"></div>
+          <div><div class="file-name">next.config.ts</div><div class="file-note">Config Next.js</div></div>
+        </div>
+        <div class="file-item ok">
+          <div class="dot g"></div>
+          <div><div class="file-name">.gitignore</div><div class="file-note">Fichiers exclus</div></div>
+        </div>
+        <div class="file-item bad">
+          <div class="dot r"></div>
+          <div><div class="file-name">node_modules/</div><div class="file-note">Exclu — trop lourd</div></div>
+        </div>
+        <div class="file-item bad">
+          <div class="dot r"></div>
+          <div><div class="file-name">.next/</div><div class="file-note">Exclu — build local</div></div>
+        </div>
+        <div class="file-item bad">
+          <div class="dot r"></div>
+          <div><div class="file-name">.env</div><div class="file-note">Exclu — secrets</div></div>
+        </div>
+        <div class="file-item bad">
+          <div class="dot r"></div>
+          <div><div class="file-name">*.log</div><div class="file-note">Exclu — logs</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: UPDATE -->
+  <div class="section">
+    <div class="section-label">Mettre à jour GitHub après des modifications</div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">🔄</div>
+        <div>
+          <div class="step-title">Chaque fois que tu modifies le projet</div>
+          <div class="step-desc">Ces 3 commandes envoient tes nouvelles modifications sur GitHub.</div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span>Terminal</span><button class="copy-btn" onclick="copy(this,'cu')">Copier</button></div>
+        <pre id="cu"><span class="p">$ </span><span class="c">git add .</span>
+<span class="p">$ </span><span class="c">git commit -m</span> <span class="a">"Description de ce que tu as changé"</span>
+<span class="p">$ </span><span class="c">git push</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    AFRO INVESTING · Guide GitHub · Ouvre ce fichier dans ton navigateur
+  </div>
+</div>
+
+<script>
+function copy(btn, id) {
+  const el = document.getElementById(id);
+  const text = el.innerText
+    .split('\n')
+    .map(l => l.replace(/^\$ /, '').replace(/<.*?>/g, ''))
+    .filter(l => !l.startsWith('#') && l.trim())
+    .join('\n')
+    .trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copié';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copier'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
